@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- تعريف الترميز وتهيئة الصفحة للجوال -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>موقعي — صفحة تعريفية أولية</title>
+    <meta name="description" content="صفحة تعريفية بسيطة كبداية عملية لتعلّم تطوير الويب خطوة بخطوة." />
+    
+    <!-- ملاحظة: سنضيف CSS في خطوة لاحقة. الآن نركز على HTML وهيكلة المحتوى فقط. -->
+    <style>
+    :root {
+        --bg: #ffffff;
+        --fg: #0f172a;
+        --muted: #475569;
+        --line: #e5e7eb;
+        --accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: var(--fg); background: var(--bg); }
+
+    /* ======= الشريط العلوي (Header/Nav) ======= */
+    header.site-header {
+        position: sticky; top: 0; z-index: 1000;
+        backdrop-filter: blur(6px);
+        background: color-mix(in oklab, var(--bg) 85%, white 15%);
+        border-bottom: 1px solid var(--line);
+    }
+    .navbar {
+        max-width: 1100px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 12px 16px; position: relative;
+    }
+    .left { display: flex; align-items: center; gap: 12px; }
+    .brand { font-weight: 800; letter-spacing: 0.2px; font-size: 1.125rem; }
+
+    .home-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; border-radius: 12px;
+        border: 1px solid var(--line); background: #fff; cursor: pointer;
+        transition: transform .15s ease;
+    }
+    .home-btn:hover { transform: translateY(-1px); }
+    .home-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .home-btn svg { width: 22px; height: 22px; }
+
+    .nav-link { text-decoration: none; color: var(--fg); font-weight: 600; }
+
+    /* القائمة المنسدلة */
+    .menu {
+        position: absolute; top: calc(100% + 8px); left: 16px; width: 220px;
+        background: #fff; border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: 0 8px 30px rgba(0,0,0,.08);
+        opacity: 0; transform: translateY(-6px) scale(.98);
+        transition: opacity .18s ease, transform .18s cubic-bezier(.2,.8,.2,1);
+        pointer-events: none;
+        overflow: hidden;
+    }
+    .menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .menu a { display: block; padding: 10px 12px; text-decoration: none; color: var(--fg); font-weight: 600; }
+    .menu a + a { border-top: 1px dashed var(--line); }
+    .menu a:hover { background: #f8fafc; }
+
+    /* التجاوب للجوال */
+    @media (max-width: 520px) {
+        .brand { font-size: 1rem; }
+        .navbar { padding: 10px 12px; }
+        .menu { left: 12px; width: calc(100% - 24px); }
+    }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة: يحتوي على شعار/اسم وروابط تنقل داخلية للأقسام -->
+    <header class="site-header">
+    <div class="navbar" role="navigation" aria-label="الشريط العلوي">
+        <div class="left">
+        <!-- زر الأيقونة (المنزل) الذي يفتح قائمة فيها 5 خانات مكانية -->
+        <button id="homeToggle" class="home-btn" aria-expanded="false" aria-controls="homeMenu" aria-label="قائمة الرئيسية">
+            <!-- أيقونة منزل (SVG) بدون صور خارجية -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11l9-8 9 8"/>
+            <path d="M9 22V12h6v10"/>
+            </svg>
+        </button>
+        <!-- اسم الموقع: غيّره لما تحب -->
+        <div class="brand" id="yassine"></div>
+        </div>
+        <div class="right">
+        <!-- عنصر نصي مبدئي لشيء مثل: خيارات البحث -->
+        <a href="#" class="nav-link">خيارات البحث</a>
+        </div>
+    <div>
+    <!-- القائمة المنسدلة المرتبطة بزر المنزل -->
+    <nav id="homeMenu" class="menu" role="menu" aria-labelledby="homeToggle">
+        <a role="menuitem" href="#">bech ta3mel web</a>
+        <a role="menuitem" href="#">help web</a>
+        <a role="menuitem" href="#">5edma s4irs</a>
+        <a role="menuitem" href="#">machro3 kamel</a>
+        <a role="menuitem" href="#">n7eb na3rf akther</a>
+        </nav>
+    </nav>
+    </header>
+
+    <!-- المحتوى الرئيسي للصفحة -->
+    <main id="home">
+    <!-- قسم البطل (Hero): انطباع أول سريع عنك -->
+    <section aria-labelledby="hero-title">
+        <h2 id="hero-title">عنوان لافت قصير عنك</h2>
+        <p>
+        جملة تعريفية قوية (سطر أو سطران): ماذا تقدم؟ ما اختصاصك؟ ما القيمة
+        التي تَعِدُ بها العميل؟
+        </p>
+        <!-- صورة شخصية اختيارية: ضع اسم ملف الصورة لاحقًا داخل مجلد نفس الصفحة -->
+        <img src="yassinephoto.jpg" width="200">
+        <!-- زر دعوة لاتخاذ إجراء (سيُنسّق لاحقًا في CSS) -->
+        <p>
+        <a href="#contact">ابدأ مشروعك معي</a>
+        </p>
+    </section>
+
+    <!-- قسم من أنا -->
+    <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">من أنا</h2>
+        <p>
+        اكتب نبذة موجزة عنك: خلفيتك، لماذا تحب الويب، وما الذي يميزك في طريقة
+        العمل (سرعة، وضوح، التزام، إلخ...).
+        </p>
+        <ul>
+        <li>سنة الخبرة أو عدد المشاريع التجريبية التي أنجزتها حتى الآن.</li>
+        <li>نقطة قوة فنية (مثل: كتابة HTML نظيف، فهم بنية الصفحات).</li>
+        <li>نقطة قوة شخصية (مثل: تواصل ممتاز، تسليم في الموعد).</li>
+        </ul>
+    </section>
+
+    <!-- قسم المهارات: سنبدأ بالـ HTML ثم نضيف CSS/JS لاحقًا -->
+    <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">مهاراتي</h2>
+        <!-- قائمة مرتبة/غير مرتبة، اختر ما يناسبك. الآن مجرد عناصر نصية -->
+        <ul>
+        <li>HTML (دلالات العناصر، الروابط، القوائم، النماذج لاحقًا)</li>
+        <li>CSS (سيُضاف لاحقًا — تنسيق، ألوان، خطوط، تخطيطات مرنة)</li>
+        <li>JavaScript (لاحقًا — تفاعلية بسيطة، نماذج، مؤثرات)</li>
+        <li>أدوات النشر (GitHub Pages / Netlify لاحقًا)</li>
+        </ul>
+    </section>
+
+    <!-- قسم المشاريع: نضيف بطاقات بسيطة لاحقًا؛ الآن روابط نصية مكانية -->
+    <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">مشاريعي</h2>
+        <ol>
+        <li>
+            <article>
+            <h3>اسم المشروع التجريبي #1</h3>
+            <p>وصف قصير جدًا للمشروع وما المشكلة التي يحلّها.</p>
+            <a href="#">رابط حي (سيضاف لاحقًا)</a>
+            </article>
+        </li>
+        <li>
+            <article>
+            <h3>اسم المشروع التجريبي #2</h3>
+            <p>وصف قصير، التقنيات المستخدمة، ودورك فيه.</p>
+            <a href="#">رابط حي (سيضاف لاحقًا)</a>
+            </article>
+        </li>
+        </ol>
+    </section>
+
+    <!-- قسم التواصل: نموذج بسيط لاحقًا؛ الآن معلومات أساسية -->
+    <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">تواصل معي</h2>
+        <address>
+        <!-- استبدل البريد ببياناتك الحقيقيّة -->
+        بريد إلكتروني: <a href="mailto:hamoudayassine78@gmail.com">hamoudayassine78@gmail.com</a><br />
+        واتساب/هاتف: <a href="tel:+21647 094329">+216 47 094 319</a>
+        </address>
+    </section>
+    </main>
+
+    <!-- ذيل الصفحة: حقوق أو ملاحظة قصيرة -->
+    <footer>
+    <p>© <span id="year">2025</span> اسمك — كل الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- ملاحظة: سنضيف لاحقًا JavaScript خفيف لتحديث السنة تلقائيًا، وتحسين تجربة المستخدم. -->
+    <script>
+    // تحكم فتح/إغلاق القائمة المنسدلة مع اهتمام بإتاحة الوصول
+    const toggleBtn = document.getElementById('homeToggle');
+    const menu = document.getElementById('homeMenu');
+
+    function setOpen(state) {
+        menu.classList.toggle('open', state);
+        toggleBtn.setAttribute('aria-expanded', String(state));
+        if (state) {
+        // تركيز على أول عنصر للقابلية بالاستخدام من لوحة المفاتيح
+        const first = menu.querySelector('a');
+        if (first) first.focus({ preventScroll: true });
+        }
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        setOpen(!menu.classList.contains('open'));
+    });
+
+    // إغلاق عند النقر خارج القائمة
+    document.addEventListener('click', (e) => {
+        const clickInsideMenu = menu.contains(e.target);
+        const clickOnButton = toggleBtn.contains(e.target);
+        if (!clickInsideMenu && !clickOnButton) setOpen(false);
+    });
+
+    // إغلاق بـ Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+    });
+    </script>
+</body>
+</html>
